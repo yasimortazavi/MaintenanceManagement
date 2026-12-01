@@ -9,7 +9,8 @@ public interface IEquipmentService
   
     Task<PagedResult<Equipment>> GetAllAsync(
         int pageNumber,
-        int pageSize);
+        int pageSize ,
+        EquipmentFilter filter);
     Task<Equipment?> GetByIdAsync(int id);
     Task<List<Equipment>> GetActiveAsync();
 }

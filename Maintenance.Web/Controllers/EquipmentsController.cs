@@ -1,4 +1,5 @@
 ﻿using Maintenance.Application.Interfaces.Services;
+using Maintenance.Application.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Maintenance.Web.Controllers
@@ -14,16 +15,26 @@ namespace Maintenance.Web.Controllers
 
 
   
-        public async Task<IActionResult> Index(int pageNumber = 1)
+        public async Task<IActionResult> Index(
+            int pageNumber = 1,
+            string? searchTerm = null,
+            bool? isActive = null)
         {
             if (pageNumber < 1)
                 pageNumber = 1;
 
             int pageSize = 5;
 
+            var filter = new EquipmentFilter
+            {
+                SearchTerm = searchTerm,
+                IsActive = isActive
+            };
+
             var equipments = await _equipmentService.GetAllAsync(
                 pageNumber,
-                pageSize);
+                pageSize,
+                filter);
 
             if (equipments.TotalPages > 0 &&
                 pageNumber > equipments.TotalPages)
@@ -32,7 +43,8 @@ namespace Maintenance.Web.Controllers
 
                 equipments = await _equipmentService.GetAllAsync(
                     pageNumber,
-                    pageSize);
+                    pageSize,
+                    filter);
             }
 
             return View(equipments);

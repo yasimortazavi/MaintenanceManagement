@@ -220,6 +220,46 @@
         margin-top: 8px;
     }
 
+    .filter-form {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 12px;
+    }
+
+    .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        min-width: 200px;
+    }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+        }
+
+    .filter-form button {
+        padding: 10px 22px;
+        border: none;
+        border-radius: 7px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+    }
+
+    .filter-form a {
+        padding: 10px;
+        color: #64748b;
+        text-decoration: none;
+    }
+
     @@media(max-width: 650px) {
         .equipment-page {
             padding: 15px;
@@ -234,6 +274,7 @@
         .table-container {
             padding: 15px;
         }
+
     }
 </style>
 
@@ -260,6 +301,42 @@
                     <span>تعداد کل تجهیزات</span>
                 </div>
             </div>
+
+            <form asp-action="Index" method="get" class="filter-form">
+
+                <div class="filter-group">
+                    <label for="searchTerm">نام تجهیز</label>
+                    <input type="text"
+                           id="searchTerm"
+                           name="searchTerm"
+                           value="@Context.Request.Query["searchTerm"]"
+                           placeholder="نام تجهیز را وارد کنید..." />
+                </div>
+
+                <div class="filter-group">
+                    <label for="isActive">وضعیت</label>
+                    <select id="isActive" name="isActive">
+
+                        <option value="">همه تجهیزات</option>
+
+                        <option value="true"
+                                selected="@(Context.Request.Query["isActive"] == "true" ? "selected" : null)">
+                            فعال
+                        </option>
+
+                        <option value="false"
+                                selected="@(Context.Request.Query["isActive"] == "false" ? "selected" : null)">
+                            غیرفعال
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit">جست‌وجو</button>
+
+                <a asp-action="Index">پاک کردن فیلترها</a>
+
+            </form>
 
             <div class="table-container">
                 <table class="equipment-table">
@@ -333,6 +410,8 @@
 
                     <a asp-action="Index"
                        asp-route-pageNumber="@(Model.PageNumber - 1)"
+                       asp-route-searchTerm="@Context.Request.Query["searchTerm"]"
+                       asp-route-isActive="@Context.Request.Query["isActive"]"
                        class="page-link @(Model.PageNumber == 1 ? "disabled" : "")">
                         قبلی
                     </a>
@@ -341,6 +420,8 @@
                     {
                         <a asp-action="Index"
                            asp-route-pageNumber="@pageNumber"
+                           asp-route-searchTerm="@Context.Request.Query["searchTerm"]"
+                           asp-route-isActive="@Context.Request.Query["isActive"]"
                            class="page-link @(pageNumber == Model.PageNumber ? "current" : "")">
                             @pageNumber
                         </a>
@@ -348,6 +429,8 @@
 
                     <a asp-action="Index"
                        asp-route-pageNumber="@(Model.PageNumber + 1)"
+                       asp-route-searchTerm="@Context.Request.Query["searchTerm"]"
+                       asp-route-isActive="@Context.Request.Query["isActive"]"
                        class="page-link @(Model.PageNumber == Model.TotalPages ? "disabled" : "")">
                         بعدی
                     </a>

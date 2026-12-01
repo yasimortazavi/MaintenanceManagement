@@ -15,13 +15,30 @@ public class EquipmentRepository : IEquipmentRepository
         _context = context;
     }
 
-    public async Task<PagedResult<Equipment>> GetAllAsync(
-        int pageNumber,
-        int pageSize)
-    {
-        var totalCount = await _context.Equipments.CountAsync();
+   
 
-        var equipments = await _context.Equipments
+    public async Task<PagedResult<Equipment>> GetAllAsync(
+            int pageNumber,
+            int pageSize,
+            EquipmentFilter filter)
+    {
+        var query = _context.Equipments.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
+        {
+            query = query.Where(e =>
+                e.Name.Contains(filter.SearchTerm));
+        }
+
+        if (filter.IsActive.HasValue)
+        {
+            query = query.Where(e =>
+                e.IsActive == filter.IsActive.Value);
+        }
+
+        var totalCount = await query.CountAsync();
+
+        var equipments = await query
             .OrderByDescending(e => e.IsActive)
             .ThenByDescending(e => e.Name)
             .Skip((pageNumber - 1) * pageSize)
@@ -36,6 +53,8 @@ public class EquipmentRepository : IEquipmentRepository
             TotalCount = totalCount
         };
     }
+
+
 
     public async Task<Equipment?> GetByIdAsync(int id)
     {

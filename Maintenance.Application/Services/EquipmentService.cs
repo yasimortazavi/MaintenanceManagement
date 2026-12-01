@@ -17,11 +17,13 @@ public class EquipmentService : IEquipmentService
 
     public Task<PagedResult<Equipment>> GetAllAsync(
         int pageNumber,
-        int pageSize)
+        int pageSize ,
+        EquipmentFilter filter)
     {
         return _equipmentRepository.GetAllAsync(
             pageNumber,
-            pageSize);
+            pageSize ,
+            filter);
     }
 
 
