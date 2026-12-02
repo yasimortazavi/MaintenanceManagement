@@ -63,6 +63,19 @@ public class EquipmentRepository : IEquipmentRepository
             .FirstOrDefaultAsync(e => e.Id == id);
     }
 
+
+    public async Task<Equipment?> GetByIdWithMaintenanceDetailsAsync(int id)
+    {
+
+        return await _context.Equipments
+            .Include(e => e.Department)
+            .Include(e => e.MaintenanceRequests)
+                .ThenInclude(r => r.Attachments)
+            .FirstOrDefaultAsync(e => e.Id == id);
+
+    }
+
+
     public async Task<List<Equipment>> GetActiveAsync()
     {
         return await _context.Equipments

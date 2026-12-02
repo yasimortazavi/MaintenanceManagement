@@ -89,7 +89,7 @@
         width: 100%;
         border-collapse: collapse;
         text-align: right;
-        min-width: 760px;
+        min-width: 900px;
     }
 
         .equipment-table th {
@@ -102,7 +102,7 @@
         }
 
         .equipment-table td {
-            padding: 17px 16px;
+            padding: 17px 12px;
             border-bottom: 1px solid #edf0f5;
             color: #34445e;
             font-size: 13px;
@@ -154,19 +154,40 @@
         color: #c3473e;
     }
 
-    .details-link {
+    .action-links {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+    }
+
+    .details-link,
+    .maintenance-link {
         display: inline-block;
-        padding: 7px 13px;
-        background: #edf3fb;
-        color: #315887;
+        padding: 8px 11px;
         border-radius: 7px;
         text-decoration: none;
         font-size: 11px;
         transition: .2s;
     }
 
+    .details-link {
+        background: #edf3fb;
+        color: #315887;
+    }
+
         .details-link:hover {
             background: #203d66;
+            color: white;
+        }
+
+    .maintenance-link {
+        background: #e6f4f1;
+        color: #18745f;
+    }
+
+        .maintenance-link:hover {
+            background: #18745f;
             color: white;
         }
 
@@ -279,6 +300,10 @@
         .table-container {
             padding: 15px;
         }
+
+        .filter-group {
+            min-width: 100%;
+        }
     }
 </style>
 
@@ -295,9 +320,7 @@
             <div class="card-banner">
                 <div>
                     <div class="banner-title">فهرست تجهیزات</div>
-                    <div class="banner-subtitle">
-                        اطلاعات پایه و وضعیت تجهیزات سازمان
-                    </div>
+                    <div class="banner-subtitle">اطلاعات پایه و وضعیت تجهیزات سازمان</div>
                 </div>
 
                 <div class="equipment-count">
@@ -306,7 +329,7 @@
                 </div>
             </div>
 
-            <form asp-action="Index" method="get" class="filter-form">
+            <form asp-controller="Equipments" asp-action="Index" method="get" class="filter-form">
 
                 <div class="filter-group">
                     <label for="searchTerm">نام تجهیز</label>
@@ -320,28 +343,23 @@
                 <div class="filter-group">
                     <label for="isActive">وضعیت</label>
                     <select id="isActive" name="isActive">
-
                         <option value=""
                                 selected="@(string.IsNullOrEmpty(Context.Request.Query["isActive"]) ? "selected" : null)">
                             همه تجهیزات
                         </option>
-
                         <option value="true"
                                 selected="@(Context.Request.Query["isActive"] == "true" ? "selected" : null)">
                             فعال
                         </option>
-
                         <option value="false"
                                 selected="@(Context.Request.Query["isActive"] == "false" ? "selected" : null)">
                             غیرفعال
                         </option>
-
                     </select>
                 </div>
 
                 <button type="submit">جست‌وجو</button>
-
-                <a asp-action="Index">پاک کردن فیلترها</a>
+                <a asp-controller="Equipments" asp-action="Index">پاک کردن فیلترها</a>
 
             </form>
 
@@ -356,7 +374,7 @@
                             <th>مدل</th>
                             <th>شماره سریال</th>
                             <th>وضعیت</th>
-                            <th>جزئیات</th>
+                            <th>عملیات</th>
                         </tr>
                     </thead>
 
@@ -366,22 +384,11 @@
                             @foreach (var equipment in Model.Items)
                             {
                                 <tr>
-                                    <td class="equipment-id">
-                                        @equipment.Id
-                                    </td>
-
-                                    <td class="equipment-name">
-                                        @equipment.Name
-                                    </td>
-
-                                    <td class="department-name">
-                                        @(equipment.Department?.Name ?? "—")
-                                    </td>
-
+                                    <td class="equipment-id">@equipment.Id</td>
+                                    <td class="equipment-name">@equipment.Name</td>
+                                    <td class="department-name">@(equipment.Department?.Name ?? "—")</td>
                                     <td>@equipment.AssetCode</td>
-
                                     <td>@(equipment.Model ?? "—")</td>
-
                                     <td>@(equipment.SerialNumber ?? "—")</td>
 
                                     <td>
@@ -396,12 +403,21 @@
                                     </td>
 
                                     <td>
-                                        <a asp-controller="Equipments"
-                                           asp-action="Details"
-                                           asp-route-id="@equipment.Id"
-                                           class="details-link">
-                                            مشاهده جزئیات
-                                        </a>
+                                        <div class="action-links">
+                                            <a asp-controller="Equipments"
+                                               asp-action="Details"
+                                               asp-route-id="@equipment.Id"
+                                               class="details-link">
+                                                مشاهده جزئیات
+                                            </a>
+
+                                            <a asp-controller="Equipments"
+                                               asp-action="MaintenanceDetails"
+                                               asp-route-id="@equipment.Id"
+                                               class="maintenance-link">
+                                                درخواست‌های تعمیراتی
+                                            </a>
+                                        </div>
                                     </td>
                                 </tr>
                             }
@@ -422,7 +438,8 @@
             {
                 <div class="pagination-container">
 
-                    <a asp-action="Index"
+                    <a asp-controller="Equipments"
+                       asp-action="Index"
                        asp-route-pageNumber="@(Model.PageNumber - 1)"
                        asp-route-searchTerm="@Context.Request.Query["searchTerm"]"
                        asp-route-isActive="@Context.Request.Query["isActive"]"
@@ -432,7 +449,8 @@
 
                     @for (int pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
                     {
-                        <a asp-action="Index"
+                        <a asp-controller="Equipments"
+                           asp-action="Index"
                            asp-route-pageNumber="@pageNumber"
                            asp-route-searchTerm="@Context.Request.Query["searchTerm"]"
                            asp-route-isActive="@Context.Request.Query["isActive"]"
@@ -441,7 +459,8 @@
                         </a>
                     }
 
-                    <a asp-action="Index"
+                    <a asp-controller="Equipments"
+                       asp-action="Index"
                        asp-route-pageNumber="@(Model.PageNumber + 1)"
                        asp-route-searchTerm="@Context.Request.Query["searchTerm"]"
                        asp-route-isActive="@Context.Request.Query["isActive"]"

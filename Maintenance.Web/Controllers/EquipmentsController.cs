@@ -60,6 +60,19 @@ namespace Maintenance.Web.Controllers
 
             return View(equipment);
         }
+
+        public async Task<IActionResult> MaintenanceDetails(int id)
+        {
+            var equipment = await _equipmentService
+                .GetByIdWithMaintenanceDetailsAsync(id);
+
+            if (equipment == null)
+                return NotFound();
+
+            return View(equipment);
+        }
+
+
         public async Task<IActionResult> Active()
         {
             var equipments = await _equipmentService.GetActiveAsync();

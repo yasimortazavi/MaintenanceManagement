@@ -32,6 +32,12 @@ public class EquipmentService : IEquipmentService
         return await _equipmentRepository.GetByIdAsync(id);
     }
 
+    public Task<Equipment?> GetByIdWithMaintenanceDetailsAsync(int id)
+    {
+        return _equipmentRepository.GetByIdWithMaintenanceDetailsAsync(id);
+    }
+
+
     public Task<List<Equipment>> GetActiveAsync()
     {
         return _equipmentRepository.GetActiveAsync();
