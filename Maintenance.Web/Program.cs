@@ -10,7 +10,9 @@ builder.Services
     .AddControllersWithViews()
     .AddRazorRuntimeCompilation();
 builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddInfrastructure(
+    builder.Configuration,
+    builder.Environment.IsDevelopment());
 
 var app = builder.Build();
 

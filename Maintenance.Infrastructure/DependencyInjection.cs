@@ -1,9 +1,11 @@
-﻿using Maintenance.Application.Interfaces.Repositories;
+﻿
+using Maintenance.Application.Interfaces.Repositories;
 using Maintenance.Infrastructure.Persistence;
 using Maintenance.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Maintenance.Infrastructure;
 
@@ -11,14 +13,21 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        bool enableSqlLogging = false)
     {
         services.AddDbContext<MaintenanceDbContext>(options =>
+        {
             options.UseSqlServer(
-                configuration.GetConnectionString("MaintenanceConnection")));
+                configuration.GetConnectionString("MaintenanceConnection"));
+
+            if (enableSqlLogging)
+            {
+                options.LogTo(Console.WriteLine, LogLevel.Information);
+            }
+        });
 
         services.AddScoped<IEquipmentRepository, EquipmentRepository>();
-
 
         return services;
     }
