@@ -86,12 +86,15 @@ public class EquipmentRepository : IEquipmentRepository
     }
 
 
+
     public async Task<List<Equipment>> GetActiveAsync()
     {
         return await _context.Equipments
+            .AsNoTracking()
             .Where(e => e.IsActive)
-             .OrderByDescending(e => e.Name)
+            .OrderByDescending(e => e.Name)
             .ToListAsync();
     }
+
 
 }
