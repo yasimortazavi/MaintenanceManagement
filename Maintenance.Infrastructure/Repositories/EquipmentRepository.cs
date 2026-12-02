@@ -76,13 +76,12 @@ public class EquipmentRepository : IEquipmentRepository
 
     public async Task<Equipment?> GetByIdWithMaintenanceDetailsAsync(int id)
     {
-
         return await _context.Equipments
+            .AsNoTrackingWithIdentityResolution()
             .Include(e => e.Department)
             .Include(e => e.MaintenanceRequests)
                 .ThenInclude(r => r.Attachments)
             .FirstOrDefaultAsync(e => e.Id == id);
-
     }
 
 
