@@ -3,6 +3,7 @@ using Maintenance.Domain.Entities;
 using Maintenance.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Maintenance.Application.Models;
+using Maintenance.Application.Models.DTOs.Equipment;
 
 namespace Maintenance.Infrastructure.Repositories;
 
@@ -15,12 +16,13 @@ public class EquipmentRepository : IEquipmentRepository
         _context = context;
     }
 
-   
 
-    public async Task<PagedResult<Equipment>> GetAllAsync(
-            int pageNumber,
-            int pageSize,
-            EquipmentFilter filter)
+
+
+    public async Task<PagedResult<EquipmentListItemDto>> GetAllAsync(
+        int pageNumber,
+        int pageSize,
+        EquipmentFilter filter)
     {
         var query = _context.Equipments.AsQueryable();
 
@@ -39,14 +41,21 @@ public class EquipmentRepository : IEquipmentRepository
         var totalCount = await query.CountAsync();
 
         var equipments = await query
-            .Include(e => e.Department)
             .OrderByDescending(e => e.IsActive)
             .ThenByDescending(e => e.Name)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
+            .Select(e => new EquipmentListItemDto
+            {
+                Id = e.Id,
+                Name = e.Name,
+                AssetCode = e.AssetCode,
+                DepartmentName = e.Department.Name,
+                IsActive = e.IsActive
+            })
             .ToListAsync();
 
-        return new PagedResult<Equipment>
+        return new PagedResult<EquipmentListItemDto>
         {
             Items = equipments,
             PageNumber = pageNumber,
@@ -54,6 +63,7 @@ public class EquipmentRepository : IEquipmentRepository
             TotalCount = totalCount
         };
     }
+
 
 
 

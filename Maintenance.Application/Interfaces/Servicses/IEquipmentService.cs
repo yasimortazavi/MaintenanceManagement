@@ -1,5 +1,6 @@
 ﻿using Maintenance.Domain.Entities;
 using Maintenance.Application.Models;
+using Maintenance.Application.Models.DTOs.Equipment;
 
 
 namespace Maintenance.Application.Interfaces.Services;
@@ -7,7 +8,7 @@ namespace Maintenance.Application.Interfaces.Services;
 public interface IEquipmentService
 {
   
-    Task<PagedResult<Equipment>> GetAllAsync(
+    Task<PagedResult<EquipmentListItemDto>> GetAllAsync(
         int pageNumber,
         int pageSize ,
         EquipmentFilter filter);

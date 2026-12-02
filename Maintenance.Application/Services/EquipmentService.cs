@@ -1,6 +1,7 @@
 ﻿using Maintenance.Application.Interfaces.Repositories;
 using Maintenance.Application.Interfaces.Services;
 using Maintenance.Application.Models;
+using Maintenance.Application.Models.DTOs.Equipment;
 using Maintenance.Domain.Entities;
 
 namespace Maintenance.Application.Services;
@@ -15,7 +16,7 @@ public class EquipmentService : IEquipmentService
     }
 
 
-    public Task<PagedResult<Equipment>> GetAllAsync(
+    public Task<PagedResult<EquipmentListItemDto>> GetAllAsync(
         int pageNumber,
         int pageSize ,
         EquipmentFilter filter)
