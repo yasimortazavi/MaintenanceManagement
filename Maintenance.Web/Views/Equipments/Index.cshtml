@@ -89,7 +89,7 @@
         width: 100%;
         border-collapse: collapse;
         text-align: right;
-        min-width: 650px;
+        min-width: 760px;
     }
 
         .equipment-table th {
@@ -128,6 +128,11 @@
     .equipment-id {
         color: #8994a7;
         font-size: 12px;
+    }
+
+    .department-name {
+        color: #315887;
+        font-weight: 600;
     }
 
     .status {
@@ -274,7 +279,6 @@
         .table-container {
             padding: 15px;
         }
-
     }
 </style>
 
@@ -317,7 +321,10 @@
                     <label for="isActive">وضعیت</label>
                     <select id="isActive" name="isActive">
 
-                        <option value="">همه تجهیزات</option>
+                        <option value=""
+                                selected="@(string.IsNullOrEmpty(Context.Request.Query["isActive"]) ? "selected" : null)">
+                            همه تجهیزات
+                        </option>
 
                         <option value="true"
                                 selected="@(Context.Request.Query["isActive"] == "true" ? "selected" : null)">
@@ -344,6 +351,7 @@
                         <tr>
                             <th>شناسه</th>
                             <th>نام تجهیز</th>
+                            <th>دپارتمان</th>
                             <th>کد اموال</th>
                             <th>مدل</th>
                             <th>شماره سریال</th>
@@ -358,10 +366,16 @@
                             @foreach (var equipment in Model.Items)
                             {
                                 <tr>
-                                    <td class="equipment-id">@equipment.Id</td>
+                                    <td class="equipment-id">
+                                        @equipment.Id
+                                    </td>
 
                                     <td class="equipment-name">
                                         @equipment.Name
+                                    </td>
+
+                                    <td class="department-name">
+                                        @(equipment.Department?.Name ?? "—")
                                     </td>
 
                                     <td>@equipment.AssetCode</td>
@@ -395,7 +409,7 @@
                         else
                         {
                             <tr>
-                                <td colspan="7" class="empty-message">
+                                <td colspan="8" class="empty-message">
                                     هیچ تجهیزی برای نمایش وجود ندارد.
                                 </td>
                             </tr>

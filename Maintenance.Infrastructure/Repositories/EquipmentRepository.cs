@@ -39,6 +39,7 @@ public class EquipmentRepository : IEquipmentRepository
         var totalCount = await query.CountAsync();
 
         var equipments = await query
+            .Include(e => e.Department)
             .OrderByDescending(e => e.IsActive)
             .ThenByDescending(e => e.Name)
             .Skip((pageNumber - 1) * pageSize)
