@@ -79,5 +79,7 @@ namespace Maintenance.Web.Controllers
 
             return View(equipments);
         }
+
+
     }
 }

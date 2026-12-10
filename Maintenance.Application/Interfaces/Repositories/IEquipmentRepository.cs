@@ -18,4 +18,5 @@ public interface IEquipmentRepository
     Task<Equipment?> GetByIdWithMaintenanceDetailsAsync(int id);
 
     Task<List<Equipment>> GetActiveAsync();
+
 }
