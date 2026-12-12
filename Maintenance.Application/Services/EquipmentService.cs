@@ -4,6 +4,7 @@ using Maintenance.Application.Interfaces.Services;
 using Maintenance.Application.Models;
 using Maintenance.Application.Models.DTOs.Equipment;
 using Maintenance.Domain.Entities;
+using Microsoft.Extensions.Logging;
 
 namespace Maintenance.Application.Services;
 
@@ -11,23 +12,25 @@ public class EquipmentService : IEquipmentService
 {
     private readonly IEquipmentRepository _equipmentRepository;
     private readonly IValidator<EquipmentCreateDto> _validator;
+    private readonly ILogger<EquipmentService> _logger;
 
     public EquipmentService(
-        IEquipmentRepository equipmentRepository,
-        IValidator<EquipmentCreateDto> validator)
+      IEquipmentRepository equipmentRepository,
+      IValidator<EquipmentCreateDto> validator,
+      ILogger<EquipmentService> logger)
     {
         _equipmentRepository = equipmentRepository;
         _validator = validator;
+        _logger = logger;
     }
-
-    public Task<PagedResult<EquipmentListItemDto>> GetAllAsync(
+    public async Task<PagedResult<EquipmentListItemDto>> GetAllAsync(
         int pageNumber,
-        int pageSize ,
+        int pageSize,
         EquipmentFilter filter)
     {
-        return _equipmentRepository.GetAllAsync(
+        return await _equipmentRepository.GetAllAsync(
             pageNumber,
-            pageSize ,
+            pageSize,
             filter);
     }
 
@@ -62,6 +65,10 @@ public class EquipmentService : IEquipmentService
         };
 
         await _equipmentRepository.AddAsync(equipment);
+
+        _logger.LogInformation(
+            "تجهیز با کد اموال {AssetCode} با موفقیت ایجاد شد.",
+            equipment.AssetCode);
     }
 
 }
