@@ -28,7 +28,7 @@ public static class DependencyInjection
         });
 
         services.AddScoped<IEquipmentRepository, EquipmentRepository>();
-
+        services.AddScoped<IDepartmentRepository, DepartmentRepository>();
         return services;
     }
 }

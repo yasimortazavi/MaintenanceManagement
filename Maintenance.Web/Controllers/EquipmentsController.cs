@@ -1,20 +1,29 @@
 ﻿using Maintenance.Application.Interfaces.Services;
 using Maintenance.Application.Models;
+using Maintenance.Application.Models.DTOs.Equipment;
+using Maintenance.Web.Models.Equipment;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Maintenance.Web.Controllers
 {
     public class EquipmentsController : Controller
     {
-        private readonly IEquipmentService _equipmentService;
 
-        public EquipmentsController(IEquipmentService equipmentService)
+        private readonly IEquipmentService _equipmentService;
+        private readonly IDepartmentService _departmentService;
+
+        public EquipmentsController(
+            IEquipmentService equipmentService,
+            IDepartmentService departmentService)
         {
             _equipmentService = equipmentService;
+            _departmentService = departmentService;
         }
 
 
-  
+
+
         public async Task<IActionResult> Index(
             int pageNumber = 1,
             string? searchTerm = null,
@@ -50,6 +59,38 @@ namespace Maintenance.Web.Controllers
             return View(equipments);
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            await LoadDepartmentsAsync();
+
+            return View(new EquipmentCreateViewModel());
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create(
+    [FromForm, Bind(Prefix = "")] EquipmentCreateViewModel model)
+        {
+          
+
+            if (!ModelState.IsValid)
+            {
+                await LoadDepartmentsAsync();
+                return View(model);
+            }
+           
+            var dto = new EquipmentCreateDto
+            {
+                Name = model.Name,
+                AssetCode = model.AssetCode,
+                Model = model.Model,
+                SerialNumber = model.SerialNumber,
+                DepartmentId = model.DepartmentId
+            };
+
+            await _equipmentService.CreateAsync(dto);
+            return RedirectToAction(nameof(Index));
+        }
 
         public async Task<IActionResult> Details(int id)
         {
@@ -78,6 +119,13 @@ namespace Maintenance.Web.Controllers
             var equipments = await _equipmentService.GetActiveAsync();
 
             return View(equipments);
+        }
+
+        private async Task LoadDepartmentsAsync()
+        {
+            var departments = await _departmentService.GetActiveAsync();
+
+            ViewBag.DepartmentsData = departments;
         }
 
 

@@ -96,6 +96,12 @@ public class EquipmentRepository : IEquipmentRepository
     }
 
 
+    public async Task AddAsync(Equipment equipment)
+    {
+        await _context.Equipments.AddAsync(equipment);
+        await _context.SaveChangesAsync();
+    }
+
 
 
 

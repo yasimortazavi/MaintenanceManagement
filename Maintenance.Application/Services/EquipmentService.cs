@@ -45,4 +45,18 @@ public class EquipmentService : IEquipmentService
     }
 
 
+    public async Task CreateAsync(EquipmentCreateDto dto)
+    {
+        var equipment = new Equipment
+        {
+            Name = dto.Name,
+            AssetCode = dto.AssetCode,
+            Model = dto.Model,
+            SerialNumber = dto.SerialNumber,
+            DepartmentId = dto.DepartmentId
+        };
+
+        await _equipmentRepository.AddAsync(equipment);
+    }
+
 }

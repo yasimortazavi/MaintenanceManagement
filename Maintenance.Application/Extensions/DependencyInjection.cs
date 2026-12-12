@@ -11,7 +11,7 @@ namespace Maintenance.Application.Extensions
             this IServiceCollection services)
         {
             services.AddScoped<IEquipmentService, EquipmentService>();
-
+            services.AddScoped<IDepartmentService, DepartmentService>();
             return services;
         }
     }
