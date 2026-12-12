@@ -66,19 +66,16 @@ namespace Maintenance.Web.Controllers
 
             return View(new EquipmentCreateViewModel());
         }
-
         [HttpPost]
         public async Task<IActionResult> Create(
-    [FromForm, Bind(Prefix = "")] EquipmentCreateViewModel model)
+            [FromForm, Bind(Prefix = "")] EquipmentCreateViewModel model)
         {
-          
-
             if (!ModelState.IsValid)
             {
                 await LoadDepartmentsAsync();
                 return View(model);
             }
-           
+
             var dto = new EquipmentCreateDto
             {
                 Name = model.Name,
@@ -88,10 +85,24 @@ namespace Maintenance.Web.Controllers
                 DepartmentId = model.DepartmentId
             };
 
-            await _equipmentService.CreateAsync(dto);
-            return RedirectToAction(nameof(Index));
-        }
+            try
+            {
+                await _equipmentService.CreateAsync(dto);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (FluentValidation.ValidationException ex)
+            {
+                foreach (var error in ex.Errors)
+                {
+                    ModelState.AddModelError(
+                        error.PropertyName,
+                        error.ErrorMessage);
+                }
 
+                await LoadDepartmentsAsync();
+                return View(model);
+            }
+        }
         public async Task<IActionResult> Details(int id)
         {
             var equipment = await _equipmentService.GetByIdAsync(id);

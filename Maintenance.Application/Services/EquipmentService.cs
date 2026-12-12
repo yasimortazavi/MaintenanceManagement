@@ -1,4 +1,5 @@
-﻿using Maintenance.Application.Interfaces.Repositories;
+﻿using FluentValidation;
+using Maintenance.Application.Interfaces.Repositories;
 using Maintenance.Application.Interfaces.Services;
 using Maintenance.Application.Models;
 using Maintenance.Application.Models.DTOs.Equipment;
@@ -9,12 +10,15 @@ namespace Maintenance.Application.Services;
 public class EquipmentService : IEquipmentService
 {
     private readonly IEquipmentRepository _equipmentRepository;
+    private readonly IValidator<EquipmentCreateDto> _validator;
 
-    public EquipmentService(IEquipmentRepository equipmentRepository)
+    public EquipmentService(
+        IEquipmentRepository equipmentRepository,
+        IValidator<EquipmentCreateDto> validator)
     {
         _equipmentRepository = equipmentRepository;
+        _validator = validator;
     }
-
 
     public Task<PagedResult<EquipmentListItemDto>> GetAllAsync(
         int pageNumber,
@@ -47,6 +51,7 @@ public class EquipmentService : IEquipmentService
 
     public async Task CreateAsync(EquipmentCreateDto dto)
     {
+        await _validator.ValidateAndThrowAsync(dto);
         var equipment = new Equipment
         {
             Name = dto.Name,

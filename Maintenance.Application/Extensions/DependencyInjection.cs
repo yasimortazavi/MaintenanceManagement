@@ -1,7 +1,8 @@
 ﻿using Maintenance.Application.Interfaces.Services;
 using Maintenance.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
-
+using FluentValidation;
+using Maintenance.Application.Validators.Equipment;
 
 namespace Maintenance.Application.Extensions
 {
@@ -12,6 +13,7 @@ namespace Maintenance.Application.Extensions
         {
             services.AddScoped<IEquipmentService, EquipmentService>();
             services.AddScoped<IDepartmentService, DepartmentService>();
+            services.AddValidatorsFromAssemblyContaining<EquipmentCreateDtoValidator>();
             return services;
         }
     }

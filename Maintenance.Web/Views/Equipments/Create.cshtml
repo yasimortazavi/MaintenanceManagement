@@ -1,63 +1,71 @@
-﻿@model Maintenance.Web.Models.Equipment.EquipmentCreateViewModel
+﻿
+@model Maintenance.Web.Models.Equipment.EquipmentCreateViewModel
 
 @{
     ViewData["Title"] = "ثبت تجهیز جدید";
 }
 
-<h2>ثبت تجهیز جدید</h2>
-<hr />
+<div dir="rtl" class="text-end">
 
-<form asp-controller="Equipments" asp-action="Create" method="post">
+    <h2>ثبت تجهیز جدید</h2>
+    <hr />
 
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <form asp-controller="Equipments" asp-action="Create" method="post">
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label">نام تجهیز</label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-    <div class="mb-3">
-        <label asp-for="AssetCode" class="form-label">کد اموال</label>
-        <input asp-for="AssetCode" class="form-control" />
-        <span asp-validation-for="AssetCode" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">نام تجهیز</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="Model" class="form-label">مدل</label>
-        <input asp-for="Model" class="form-control" />
-        <span asp-validation-for="Model" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="AssetCode" class="form-label">کد اموال</label>
+            <input asp-for="AssetCode" class="form-control" />
+            <span asp-validation-for="AssetCode" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="SerialNumber" class="form-label">شماره سریال</label>
-        <input asp-for="SerialNumber" class="form-control" />
-        <span asp-validation-for="SerialNumber" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Model" class="form-label">مدل</label>
+            <input asp-for="Model" class="form-control" />
+            <span asp-validation-for="Model" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="DepartmentId" class="form-label">دپارتمان</label>
+        <div class="mb-3">
+            <label asp-for="SerialNumber" class="form-label">شماره سریال</label>
+            <input asp-for="SerialNumber" class="form-control" />
+            <span asp-validation-for="SerialNumber" class="text-danger"></span>
+        </div>
 
-        <select asp-for="DepartmentId" class="form-select">
-            <option value="">انتخاب دپارتمان</option>
+        <div class="mb-3">
+            <label asp-for="DepartmentId" class="form-label">دپارتمان</label>
 
-            @foreach (var department in
-            (IEnumerable<Maintenance.Domain.Entities.Department>)ViewBag.DepartmentsData)
-            {
-                <option value="@department.Id">@department.Name</option>
-            }
-        </select>
+            <select asp-for="DepartmentId" class="form-select">
+                <option value="">انتخاب دپارتمان</option>
 
-        <span asp-validation-for="DepartmentId" class="text-danger"></span>
-    </div>
+                @foreach (var department in
+                (IEnumerable<Maintenance.Domain.Entities.Department>)ViewBag.DepartmentsData)
+                {
+                    <option value="@department.Id">@department.Name</option>
+                }
+            </select>
 
-    <button type="submit" class="btn btn-primary">ثبت تجهیز</button>
+            <span asp-validation-for="DepartmentId" class="text-danger"></span>
+        </div>
 
-    <a asp-controller="Equipments"
-       asp-action="Index"
-       class="btn btn-secondary">بازگشت</a>
+        <button type="submit" class="btn btn-primary">
+            ثبت تجهیز
+        </button>
 
-</form>
+        <a asp-controller="Equipments"
+           asp-action="Index"
+           class="btn btn-secondary">
+            بازگشت
+        </a>
+
+    </form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
