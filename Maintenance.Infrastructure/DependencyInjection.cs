@@ -1,7 +1,7 @@
-﻿
-using Maintenance.Application.Interfaces.Repositories;
+﻿using Maintenance.Application.Interfaces.Repositories;
 using Maintenance.Infrastructure.Persistence;
 using Maintenance.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,8 +27,13 @@ public static class DependencyInjection
             }
         });
 
+        services.AddIdentity<IdentityUser, IdentityRole>()
+            .AddEntityFrameworkStores<MaintenanceDbContext>()
+            .AddDefaultTokenProviders();
+
         services.AddScoped<IEquipmentRepository, EquipmentRepository>();
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+
         return services;
     }
 }
