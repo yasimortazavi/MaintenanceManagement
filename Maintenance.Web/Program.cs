@@ -1,5 +1,7 @@
+
 using Maintenance.Infrastructure;
 using Maintenance.Application.Extensions;
+using Maintenance.Web.Middlewares;
 using Serilog;
 using Serilog.Events;
 
@@ -31,14 +33,18 @@ builder.Services.AddInfrastructure(
 
 var app = builder.Build();
 
-// HTTP Request Logging
-app.UseSerilogRequestLogging();
-
+// Exception Handling
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
+
+// Exception Logging
+app.UseMiddleware<ExceptionLoggingMiddleware>();
+
+// HTTP Request Logging
+app.UseSerilogRequestLogging();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
@@ -49,4 +55,15 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();
+try
+{
+    app.Run();
+}
+catch (Exception ex)
+{
+    Log.Fatal(ex, "Application terminated unexpectedly");
+}
+finally
+{
+    Log.CloseAndFlush();
+}
