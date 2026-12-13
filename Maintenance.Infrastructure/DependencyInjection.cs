@@ -1,4 +1,5 @@
 ﻿using Maintenance.Application.Interfaces.Repositories;
+using Maintenance.Infrastructure.Identity;
 using Maintenance.Infrastructure.Persistence;
 using Maintenance.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
@@ -33,7 +34,7 @@ public static class DependencyInjection
 
         services.AddScoped<IEquipmentRepository, EquipmentRepository>();
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
-
+        services.AddScoped<IdentitySeeder>();
         return services;
     }
 }
