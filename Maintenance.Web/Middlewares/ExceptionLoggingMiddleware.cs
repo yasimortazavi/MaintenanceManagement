@@ -1,15 +1,17 @@
 ﻿
-using Serilog;
-
 namespace Maintenance.Web.Middlewares;
 
 public class ExceptionLoggingMiddleware
 {
     private readonly RequestDelegate _next;
+    private readonly ILogger<ExceptionLoggingMiddleware> _logger;
 
-    public ExceptionLoggingMiddleware(RequestDelegate next)
+    public ExceptionLoggingMiddleware(
+        RequestDelegate next,
+        ILogger<ExceptionLoggingMiddleware> logger)
     {
         _next = next;
+        _logger = logger;
     }
 
     public async Task InvokeAsync(HttpContext context)
@@ -20,7 +22,7 @@ public class ExceptionLoggingMiddleware
         }
         catch (Exception ex)
         {
-            Log.Error(
+            _logger.LogError(
                 ex,
                 "Unhandled exception occurred. Request: {Method} {Path}",
                 context.Request.Method,
