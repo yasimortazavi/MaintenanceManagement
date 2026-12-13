@@ -33,7 +33,9 @@ builder.Services.AddInfrastructure(
 
 var app = builder.Build();
 
-// Exception Handling
+// HTTP Request Logging
+app.UseSerilogRequestLogging();
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -42,9 +44,6 @@ if (!app.Environment.IsDevelopment())
 
 // Exception Logging
 app.UseMiddleware<ExceptionLoggingMiddleware>();
-
-// HTTP Request Logging
-app.UseSerilogRequestLogging();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
