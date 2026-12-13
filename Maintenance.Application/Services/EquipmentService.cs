@@ -37,7 +37,16 @@ public class EquipmentService : IEquipmentService
 
     public async Task<Equipment?> GetByIdAsync(int id)
     {
-        return await _equipmentRepository.GetByIdAsync(id);
+        var equipment = await _equipmentRepository.GetByIdAsync(id);
+
+        if (equipment == null)
+        {
+            _logger.LogWarning(
+                "Equipment with ID {EquipmentId} was not found.",
+                id);
+        }
+
+        return equipment;
     }
 
     public Task<Equipment?> GetByIdWithMaintenanceDetailsAsync(int id)
