@@ -1,0 +1,300 @@
+﻿
+@{
+    ViewData["Title"] = "ورود به سیستم";
+    Layout = "_Layout";
+}
+
+<style>
+    body {
+        background: #f1f5f9;
+        font-family: inherit;
+    }
+
+    .login-wrapper {
+        min-height: calc(100vh - 70px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 15px;
+        direction: rtl;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 1000px;
+        background: #fff;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(15, 23, 42, .10);
+    }
+
+    .login-info {
+        background: linear-gradient(145deg, #0f172a, #1e40af);
+        color: white;
+        min-height: 540px;
+        padding: 55px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-info::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 50%;
+        top: -100px;
+        left: -100px;
+    }
+
+    .login-info::after {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border: 1px solid rgba(255,255,255,.10);
+        border-radius: 50%;
+        bottom: -100px;
+        right: -80px;
+    }
+
+    .brand-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        background: rgba(255,255,255,.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin-bottom: 25px;
+    }
+
+    .login-info h2 {
+        font-size: 27px;
+        font-weight: 800;
+        line-height: 1.8;
+    }
+
+    .login-info p {
+        color: #cbd5e1;
+        line-height: 2;
+        font-size: 14px;
+    }
+
+    .login-form-section {
+        padding: 55px 50px;
+    }
+
+    .login-title {
+        color: #0f172a;
+        font-weight: 800;
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    .login-subtitle {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 35px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .login-input {
+        height: 52px;
+        border: 1px solid #e2e8f0;
+        border-radius: 11px;
+        background: #f8fafc;
+        padding: 10px 15px;
+        transition: .2s;
+        direction: rtl;
+    }
+
+    .login-input:focus {
+        background: white;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59,130,246,.10);
+    }
+
+    .login-button {
+        height: 52px;
+        border: none;
+        border-radius: 11px;
+        background: linear-gradient(90deg, #2563eb, #1d4ed8);
+        color: white;
+        font-weight: 700;
+        font-size: 15px;
+        transition: .2s;
+    }
+
+    .login-button:hover {
+        background: #1e40af;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(37,99,235,.25);
+        color: white;
+    }
+
+    .login-footer {
+        color: #94a3b8;
+        font-size: 12px;
+        text-align: center;
+        margin-top: 35px;
+    }
+
+    .validation-summary-errors {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 10px;
+        padding: 12px 15px;
+        color: #b91c1c;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .validation-summary-errors ul {
+        margin: 0;
+        padding-right: 20px;
+    }
+
+    @@media (max-width: 767px) {
+        .login-info {
+            min-height: auto;
+            padding: 30px;
+        }
+
+        .login-info h2 {
+            font-size: 22px;
+        }
+
+        .login-info .info-footer {
+            display: none;
+        }
+
+        .login-form-section {
+            padding: 35px 25px;
+        }
+    }
+</style>
+
+<div class="login-wrapper">
+    <div class="login-container">
+        <div class="row g-0">
+
+            <!-- پنل معرفی سیستم -->
+            <div class="col-md-5">
+                <div class="login-info">
+
+                    <div>
+                        <div class="brand-icon">
+                            ⚙
+                        </div>
+
+                        <h2>
+                            سیستم مدیریت
+                            تعمیرات و نگهداری
+                        </h2>
+
+                        <p>
+                            مدیریت هوشمند تجهیزات، درخواست‌های
+                            تعمیرات و فعالیت‌های نگهداری
+                            در یک سامانه یکپارچه.
+                        </p>
+                    </div>
+
+                    <div class="info-footer">
+                        <p>
+                            محیطی امن و یکپارچه برای مدیریت
+                            فرآیندهای تعمیر و نگهداری
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- فرم ورود -->
+            <div class="col-md-7">
+                <div class="login-form-section">
+
+                    <h3 class="login-title">
+                        خوش آمدید
+                    </h3>
+
+                    <p class="login-subtitle">
+                        برای ورود به سامانه، اطلاعات حساب
+                        کاربری خود را وارد کنید.
+                    </p>
+
+                    <form asp-controller="Account"
+                          asp-action="Login"
+                          method="post">
+
+                        <input type="hidden"
+                               name="returnUrl"
+                               value="@ViewBag.ReturnUrl" />
+
+                        <div asp-validation-summary="All"
+                             class="text-danger">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="userName"
+                                   class="form-label">
+                                نام کاربری
+                            </label>
+
+                            <input type="text"
+                                   id="userName"
+                                   name="userName"
+                                   class="form-control login-input"
+                                   placeholder="نام کاربری خود را وارد کنید"
+                                   autocomplete="username"
+                                   required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password"
+                                   class="form-label">
+                                رمز عبور
+                            </label>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="form-control login-input"
+                                   placeholder="رمز عبور خود را وارد کنید"
+                                   autocomplete="current-password"
+                                   required />
+                        </div>
+
+                        <button type="submit"
+                                class="btn login-button w-100">
+                            ورود به سامانه
+                        </button>
+
+                    </form>
+
+                    <div class="login-footer">
+                        © @DateTime.Now.Year
+                        سیستم مدیریت تعمیرات و نگهداری
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
