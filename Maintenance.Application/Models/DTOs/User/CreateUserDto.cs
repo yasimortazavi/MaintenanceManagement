@@ -1,4 +1,4 @@
-﻿namespace Maintenance.Application.Users;
+﻿namespace Maintenance.Application.Models.DTOs.User;
 
 public class CreateUserDto
 {

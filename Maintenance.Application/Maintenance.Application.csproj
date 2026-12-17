@@ -24,4 +24,8 @@
     <ProjectReference Include="..\Maintenance.Domain\Maintenance.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Users\Interfaces\" />
+  </ItemGroup>
+
 </Project>

@@ -7,7 +7,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Maintenance.Application.Users.Interfaces;
+using Maintenance.Infrastructure.Identity.Repositories;
+using Maintenance.Application.Interfaces.Servicses;
+using Maintenance.Application.Interfaces.Identity;
 
 
 namespace Maintenance.Infrastructure;
@@ -33,10 +35,10 @@ public static class DependencyInjection
         services.AddIdentity<IdentityUser, IdentityRole>()
             .AddEntityFrameworkStores<MaintenanceDbContext>()
             .AddDefaultTokenProviders();
-
+        services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IEquipmentRepository, EquipmentRepository>();
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
-        services.AddScoped<IUserService, UserService>();
+        services.AddScoped<IUserIdentityManager, IdentityUserManager>();
         services.AddScoped<IdentitySeeder>();
         return services;
     }

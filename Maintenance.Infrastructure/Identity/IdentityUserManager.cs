@@ -1,17 +1,16 @@
 ﻿
-using Maintenance.Application.Users;
-using Maintenance.Application.Users.DTOs;
-using Maintenance.Application.Users.Interfaces;
+using Maintenance.Application.Interfaces.Identity;
+using Maintenance.Application.Models.DTOs.User;
 using Microsoft.AspNetCore.Identity;
 
 namespace Maintenance.Infrastructure.Identity;
 
-public class UserService : IUserService
+public class IdentityUserManager : IUserIdentityManager
 {
     private readonly UserManager<IdentityUser> _userManager;
     private readonly RoleManager<IdentityRole> _roleManager;
 
-    public UserService(
+    public IdentityUserManager(
         UserManager<IdentityUser> userManager,
         RoleManager<IdentityRole> roleManager)
     {
@@ -24,14 +23,12 @@ public class UserService : IUserService
     {
         var result = new CreateUserResultDto();
 
-        // Check whether the selected role exists
         if (!await _roleManager.RoleExistsAsync(dto.Role))
         {
             result.Errors.Add("نقش انتخاب‌شده معتبر نیست.");
             return result;
         }
 
-        // Check duplicate username
         var existingUser = await _userManager.FindByNameAsync(dto.UserName);
 
         if (existingUser != null)
@@ -40,7 +37,6 @@ public class UserService : IUserService
             return result;
         }
 
-        // Create user
         var user = new IdentityUser
         {
             UserName = dto.UserName,
@@ -48,8 +44,7 @@ public class UserService : IUserService
         };
 
         var createResult = await _userManager.CreateAsync(
-            user,
-            dto.Password);
+            user, dto.Password);
 
         if (!createResult.Succeeded)
         {
@@ -59,14 +54,11 @@ public class UserService : IUserService
             return result;
         }
 
-        // Assign role
         var roleResult = await _userManager.AddToRoleAsync(
-            user,
-            dto.Role);
+            user, dto.Role);
 
         if (!roleResult.Succeeded)
         {
-            // Roll back user creation if role assignment fails
             await _userManager.DeleteAsync(user);
 
             result.Errors.AddRange(
@@ -76,30 +68,6 @@ public class UserService : IUserService
         }
 
         result.Succeeded = true;
-
         return result;
     }
-
-    public async Task<List<UserListItemDto>> GetAllUsersAsync()
-    {
-        var users = _userManager.Users.ToList();
-
-        var result = new List<UserListItemDto>();
-
-        foreach (var user in users)
-        {
-            var roles = await _userManager.GetRolesAsync(user);
-
-            result.Add(new UserListItemDto
-            {
-                Id = user.Id,
-                UserName = user.UserName ?? string.Empty,
-                Email = user.Email ?? string.Empty,
-                Roles = roles.ToList()
-            });
-        }
-
-        return result;
-    }
-
 }

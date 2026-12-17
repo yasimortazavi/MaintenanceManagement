@@ -1,7 +1,6 @@
-﻿
-using Maintenance.Application.Users.DTOs;
+﻿using Maintenance.Application.Models.DTOs.User;
 
-namespace Maintenance.Application.Users.Interfaces;
+namespace Maintenance.Application.Interfaces.Servicses;
 
 public interface IUserService
 {

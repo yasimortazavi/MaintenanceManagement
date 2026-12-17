@@ -1,7 +1,6 @@
 ﻿
-using Maintenance.Application.Users;
-using Maintenance.Application.Users.DTOs;
-using Maintenance.Application.Users.Interfaces;
+using Maintenance.Application.Interfaces.Servicses;
+using Maintenance.Application.Models.DTOs.User;
 using Maintenance.Web.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

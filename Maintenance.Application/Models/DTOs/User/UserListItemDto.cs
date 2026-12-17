@@ -1,5 +1,4 @@
-﻿
-namespace Maintenance.Application.Users.DTOs;
+﻿namespace Maintenance.Application.Models.DTOs.User;
 
 public class UserListItemDto
 {
