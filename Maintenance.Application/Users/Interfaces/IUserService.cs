@@ -1,6 +1,8 @@
-﻿namespace Maintenance.Application.Users;
+﻿using Maintenance.Application.Users.DTOs;
+
+namespace Maintenance.Application.Users.Interfaces;
 
 public interface IUserService
 {
-    Task CreateUserAsync(CreateUserDto dto);
+    Task<CreateUserResultDto> CreateUserAsync(CreateUserDto dto);
 }
