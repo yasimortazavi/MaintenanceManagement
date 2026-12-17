@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 
 namespace Maintenance.Infrastructure.Identity;
@@ -21,20 +22,37 @@ public class IdentitySeeder
 
     public async Task SeedAsync()
     {
-        const string roleName = "Admin";
+        // Create Admin role
+        const string adminRole = "Admin";
 
-        if (!await _roleManager.RoleExistsAsync(roleName))
+        if (!await _roleManager.RoleExistsAsync(adminRole))
         {
-            var roleResult = await _roleManager.CreateAsync(
-                new IdentityRole(roleName));
+            var result = await _roleManager.CreateAsync(
+                new IdentityRole(adminRole));
 
-            if (!roleResult.Succeeded)
+            if (!result.Succeeded)
             {
                 throw new InvalidOperationException(
-                    string.Join("; ", roleResult.Errors.Select(e => e.Description)));
+                    string.Join("; ", result.Errors.Select(e => e.Description)));
             }
         }
 
+        // Create User role
+        const string userRole = "User";
+
+        if (!await _roleManager.RoleExistsAsync(userRole))
+        {
+            var result = await _roleManager.CreateAsync(
+                new IdentityRole(userRole));
+
+            if (!result.Succeeded)
+            {
+                throw new InvalidOperationException(
+                    string.Join("; ", result.Errors.Select(e => e.Description)));
+            }
+        }
+
+        // Read initial Admin credentials
         var userName = _configuration["InitialAdmin:UserName"];
         var password = _configuration["InitialAdmin:Password"];
 
@@ -45,6 +63,7 @@ public class IdentitySeeder
                 "اطلاعات کاربر اولیه در تنظیمات تعریف نشده است.");
         }
 
+        // Find or create Admin user
         var user = await _userManager.FindByNameAsync(userName);
 
         if (user == null)
@@ -54,23 +73,24 @@ public class IdentitySeeder
                 UserName = userName
             };
 
-            var userResult = await _userManager.CreateAsync(user, password);
+            var result = await _userManager.CreateAsync(user, password);
 
-            if (!userResult.Succeeded)
+            if (!result.Succeeded)
             {
                 throw new InvalidOperationException(
-                    string.Join("; ", userResult.Errors.Select(e => e.Description)));
+                    string.Join("; ", result.Errors.Select(e => e.Description)));
             }
         }
 
-        if (!await _userManager.IsInRoleAsync(user, roleName))
+        // Assign Admin role
+        if (!await _userManager.IsInRoleAsync(user, adminRole))
         {
-            var roleResult = await _userManager.AddToRoleAsync(user, roleName);
+            var result = await _userManager.AddToRoleAsync(user, adminRole);
 
-            if (!roleResult.Succeeded)
+            if (!result.Succeeded)
             {
                 throw new InvalidOperationException(
-                    string.Join("; ", roleResult.Errors.Select(e => e.Description)));
+                    string.Join("; ", result.Errors.Select(e => e.Description)));
             }
         }
     }
