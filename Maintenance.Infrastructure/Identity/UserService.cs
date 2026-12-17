@@ -79,4 +79,27 @@ public class UserService : IUserService
 
         return result;
     }
+
+    public async Task<List<UserListItemDto>> GetAllUsersAsync()
+    {
+        var users = _userManager.Users.ToList();
+
+        var result = new List<UserListItemDto>();
+
+        foreach (var user in users)
+        {
+            var roles = await _userManager.GetRolesAsync(user);
+
+            result.Add(new UserListItemDto
+            {
+                Id = user.Id,
+                UserName = user.UserName ?? string.Empty,
+                Email = user.Email ?? string.Empty,
+                Roles = roles.ToList()
+            });
+        }
+
+        return result;
+    }
+
 }
