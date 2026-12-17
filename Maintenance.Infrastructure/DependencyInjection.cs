@@ -7,6 +7,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Maintenance.Application.Users.Interfaces;
+
 
 namespace Maintenance.Infrastructure;
 
@@ -34,6 +36,7 @@ public static class DependencyInjection
 
         services.AddScoped<IEquipmentRepository, EquipmentRepository>();
         services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+        services.AddScoped<IUserService, UserService>();
         services.AddScoped<IdentitySeeder>();
         return services;
     }
