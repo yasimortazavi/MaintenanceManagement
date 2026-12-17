@@ -3,7 +3,7 @@ using Maintenance.Application.Services;
 using Microsoft.Extensions.DependencyInjection;
 using FluentValidation;
 using Maintenance.Application.Validators.Equipment;
-using Maintenance.Application.Interfaces.Servicses;
+
 
 namespace Maintenance.Application.Extensions
 {

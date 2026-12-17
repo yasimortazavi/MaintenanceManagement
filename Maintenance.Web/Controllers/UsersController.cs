@@ -1,5 +1,5 @@
 ﻿
-using Maintenance.Application.Interfaces.Servicses;
+using Maintenance.Application.Interfaces.Services;
 using Maintenance.Application.Models.DTOs.User;
 using Maintenance.Web.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -17,6 +17,21 @@ public class UsersController : Controller
     {
         _userService = userService;
     }
+
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet]
+    public async Task<IActionResult> Index(int pageNumber = 1)
+    {
+        const int pageSize = 2;
+
+        var users = await _userService.GetAllUsersAsync(
+            pageNumber,
+            pageSize);
+
+        return View(users);
+    }
+
 
     [HttpGet]
     public IActionResult Create()

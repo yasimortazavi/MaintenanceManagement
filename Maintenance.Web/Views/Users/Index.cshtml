@@ -1,0 +1,117 @@
+﻿@model List<Maintenance.Application.Models.DTOs.User.UserListItemDto>
+
+@{
+    ViewData["Title"] = "مدیریت کاربران";
+
+    var currentPage = int.TryParse(
+        Context.Request.Query["pageNumber"].ToString(),
+        out var page)
+        ? Math.Max(page, 1)
+        : 1;
+
+    const int pageSize = 10;
+}
+
+<div class="container mt-4" dir="rtl">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">مدیریت کاربران</h5>
+
+            <a asp-controller="Users"
+               asp-action="Create"
+               class="btn btn-primary btn-sm">
+                ایجاد کاربر جدید
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>ردیف</th>
+                            <th>نام کاربری</th>
+                            <th>ایمیل</th>
+                            <th>نقش‌ها</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            var rowNumber = (currentPage - 1) * pageSize + 1;
+
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>@rowNumber</td>
+                                    <td>@user.UserName</td>
+                                    <td>@user.Email</td>
+                                    <td>
+                                        @if (user.Roles != null && user.Roles.Any())
+                                        {
+                                            @string.Join("، ", user.Roles)
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">بدون نقش</span>
+                                        }
+                                    </td>
+                                </tr>
+
+                                rowNumber++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    کاربری برای نمایش وجود ندارد.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-between align-items-center mt-3">
+
+                <div>
+                    @if (currentPage > 1)
+                    {
+                        <a asp-controller="Users"
+                           asp-action="Index"
+                           asp-route-pageNumber="@(currentPage - 1)"
+                           class="btn btn-outline-primary btn-sm">
+                            صفحه قبل
+                        </a>
+                    }
+                </div>
+
+                <span class="text-muted">
+                    صفحه @currentPage
+                </span>
+
+                <div>
+                    @if (Model != null && Model.Count == pageSize)
+                    {
+                        <a asp-controller="Users"
+                           asp-action="Index"
+                           asp-route-pageNumber="@(currentPage + 1)"
+                           class="btn btn-outline-primary btn-sm">
+                            صفحه بعد
+                        </a>
+                    }
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -15,49 +15,39 @@ public class UserRepository : IUserRepository
         _context = context;
     }
 
-    public async Task<List<UserListItemDto>> GetAllUsersAsync()
+    public async Task<List<UserListItemDto>> GetAllUsersAsync(
+        int pageNumber,
+        int pageSize)
     {
-        var query = await (
-            from user in _context.Users.AsNoTracking()
+        if (pageNumber < 1)
+            pageNumber = 1;
 
-            join userRole in _context.UserRoles.AsNoTracking()
-                on user.Id equals userRole.UserId into userRoles
+        if (pageSize < 1)
+            pageSize = 2;
 
-            from userRole in userRoles.DefaultIfEmpty()
+        pageSize = Math.Min(pageSize, 100);
 
-            join role in _context.Roles.AsNoTracking()
-                on (userRole == null ? null : userRole.RoleId)
-                equals role.Id into roles
-
-            from role in roles.DefaultIfEmpty()
-
-            select new
+        return await _context.Users
+            .OrderBy(user => user.UserName)
+            .ThenBy(user => user.Id)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .Select(user => new UserListItemDto
             {
-                user.Id,
-                user.UserName,
-                user.Email,
-                RoleName = role == null ? null : role.Name
-            }
-        ).ToListAsync();
+                Id = user.Id,
+                UserName = user.UserName ?? string.Empty,
+                Email = user.Email ?? string.Empty,
 
-        return query
-            .GroupBy(x => new
-            {
-                x.Id,
-                x.UserName,
-                x.Email
+                Roles = (
+                    from userRole in _context.UserRoles
+                    join role in _context.Roles
+                        on userRole.RoleId equals role.Id
+                    where userRole.UserId == user.Id
+                    select role.Name!
+                ).ToList()
             })
-            .Select(group => new UserListItemDto
-            {
-                Id = group.Key.Id,
-                UserName = group.Key.UserName ?? string.Empty,
-                Email = group.Key.Email ?? string.Empty,
-                Roles = group
-                    .Where(x => x.RoleName != null)
-                    .Select(x => x.RoleName!)
-                    .Distinct()
-                    .ToList()
-            })
-            .ToList();
+            .ToListAsync();
     }
+
+
 }

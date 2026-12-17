@@ -1,10 +1,15 @@
-﻿using Maintenance.Application.Models.DTOs.User;
+﻿
+using Maintenance.Application.Models.DTOs.User;
 
-namespace Maintenance.Application.Interfaces.Servicses;
+
+
+namespace Maintenance.Application.Interfaces.Services;
 
 public interface IUserService
 {
     Task<CreateUserResultDto> CreateUserAsync(CreateUserDto dto);
 
-    Task<List<UserListItemDto>> GetAllUsersAsync();
+    Task<List<UserListItemDto>> GetAllUsersAsync(
+        int pageNumber,
+        int pageSize);
 }

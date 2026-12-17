@@ -8,7 +8,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Maintenance.Infrastructure.Identity.Repositories;
-using Maintenance.Application.Interfaces.Servicses;
 using Maintenance.Application.Interfaces.Identity;
 
 

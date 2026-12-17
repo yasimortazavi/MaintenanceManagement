@@ -9,130 +9,316 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Maintenance.Web.styles.css" asp-append-version="true" />
-</head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm mb-3">
-            <div class="container-fluid">
 
-                <a class="navbar-brand fw-bold"
-                   asp-controller="Home"
-                   asp-action="Index">
-                    سیستم مدیریت تعمیرات
+    <style>
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .admin-sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 250px;
+            background: #fff;
+            border-left: 1px solid #e5e7eb;
+            box-shadow: -3px 0 12px rgba(0, 0, 0, 0.04);
+            z-index: 1040;
+            transition: width 0.25s ease;
+            overflow: hidden;
+        }
+
+            .admin-sidebar.collapsed {
+                width: 70px;
+            }
+
+        .sidebar-header {
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap;
+        }
+
+        .sidebar-menu {
+            padding: 18px 10px;
+        }
+
+            .sidebar-menu a {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 13px 14px;
+                margin-bottom: 7px;
+                border-radius: 8px;
+                color: #495057;
+                text-decoration: none;
+                white-space: nowrap;
+                transition: 0.2s;
+            }
+
+                .sidebar-menu a:hover {
+                    background-color: #eef4ff;
+                    color: #0d6efd;
+                }
+
+                .sidebar-menu a.active {
+                    background-color: #e8f0ff;
+                    color: #0d6efd;
+                    font-weight: bold;
+                }
+
+        .sidebar-icon {
+            min-width: 22px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            color: #8a929a;
+            padding: 15px 14px 8px;
+            white-space: nowrap;
+        }
+
+        .sidebar-toggle {
+            border: none;
+            background: transparent;
+            color: #6c757d;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .admin-sidebar.collapsed .sidebar-text,
+        .admin-sidebar.collapsed .sidebar-title,
+        .admin-sidebar.collapsed .sidebar-brand {
+            display: none;
+        }
+
+        .admin-sidebar.collapsed .sidebar-menu a {
+            justify-content: center;
+            padding: 13px 5px;
+        }
+
+        .admin-content {
+            margin-right: 250px;
+            transition: margin-right 0.25s ease;
+        }
+
+            .admin-content.sidebar-collapsed {
+                margin-right: 70px;
+            }
+
+        .top-navbar {
+            background: #fff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px 20px;
+        }
+
+        .main-content {
+            padding-top: 20px;
+            padding-bottom: 30px;
+            min-height: calc(100vh - 130px);
+        }
+
+        @@media (max-width: 768px) {
+            .admin-sidebar {
+                width: 250px;
+                transform: translateX(100%);
+                transition: transform 0.25s ease;
+            }
+
+                .admin-sidebar.mobile-open {
+                    transform: translateX(0);
+                }
+
+            .admin-content,
+            .admin-content.sidebar-collapsed {
+                margin-right: 0;
+            }
+
+            .mobile-menu-button {
+                display: inline-block !important;
+            }
+        }
+
+        .mobile-menu-button {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    @{
+        var isAdmin = User.Identity?.IsAuthenticated == true
+        && User.IsInRole("Admin");
+    }
+
+    @if (isAdmin)
+    {
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="sidebar-header">
+                <strong class="sidebar-brand">پنل مدیریت</strong>
+
+                <button type="button"
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                        title="جمع یا باز کردن منو">
+                    ‹
+                </button>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")">
+                    <span class="sidebar-icon">⌂</span>
+                    <span class="sidebar-text">صفحه اصلی</span>
                 </a>
 
-                <button class="navbar-toggler" type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainNavbar"
-                        aria-controls="mainNavbar"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                <div class="sidebar-title">مدیریت سیستم</div>
 
-                <div class="collapse navbar-collapse" id="mainNavbar">
+                <a asp-controller="Users"
+                   asp-action="Index"
+                   class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Users" && ViewContext.RouteData.Values["Action"]?.ToString() == "Index" ? "active" : "")">
+                    <span class="sidebar-icon">♙</span>
+                    <span class="sidebar-text">لیست کاربران</span>
+                </a>
 
-                    <!-- Main Menu -->
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <a asp-controller="Users"
+                   asp-action="Create"
+                   class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Users" && ViewContext.RouteData.Values["Action"]?.ToString() == "Create" ? "active" : "")">
+                    <span class="sidebar-icon">＋</span>
+                    <span class="sidebar-text">ایجاد کاربر جدید</span>
+                </a>
 
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Home"
-                               asp-action="Index">
-                                صفحه اصلی
-                            </a>
-                        </li>
+            </nav>
+        </aside>
+    }
 
-                        <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                حریم خصوصی
-                            </a>
-                        </li>
+    <!-- Main Area -->
+    <div class="@(isAdmin ? "admin-content" : "")" id="adminContent">
 
-                        @if (User.Identity?.IsAuthenticated == true &&
-                        User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle"
-                                   href="#"
-                                   role="button"
-                                   data-bs-toggle="dropdown"
-                                   aria-expanded="false">
-                                    مدیریت سیستم
-                                </a>
+        <!-- Top Navbar -->
+        <header class="top-navbar">
 
-                                <ul class="dropdown-menu">
-                                    <li>
-                                        <a class="dropdown-item"
-                                           asp-controller="Users"
-                                           asp-action="Create">
-                                            <i class="bi bi-person-plus"></i>
-                                            ایجاد کاربر جدید
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-                        }
+            <div class="d-flex justify-content-between align-items-center">
 
-                    </ul>
+                <div class="d-flex align-items-center gap-3">
 
-                    <!-- Account Menu -->
-                    <ul class="navbar-nav align-items-lg-center">
+                    @if (isAdmin)
+                    {
+                        <button class="btn btn-outline-primary btn-sm mobile-menu-button"
+                                type="button"
+                                id="mobileMenuButton">
+                            ☰
+                        </button>
+                    }
 
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <span class="nav-link text-primary">
-                                    @User.Identity.Name
-                                </span>
-                            </li>
-
-                            <li class="nav-item">
-                                <form asp-controller="Account"
-                                      asp-action="Logout"
-                                      method="post">
-                                    <button type="submit"
-                                            class="btn btn-outline-danger btn-sm">
-                                        خروج از حساب
-                                    </button>
-                                </form>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="Account"
-                                   asp-action="Login">
-                                    ورود
-                                </a>
-                            </li>
-                        }
-
-                    </ul>
+                    <a class="navbar-brand fw-bold mb-0"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        سیستم مدیریت تعمیرات
+                    </a>
                 </div>
-            </div>
-        </nav>
-    </header>
 
-    <div class="container">
-        <main role="main" class="pb-3">
+                <div class="d-flex align-items-center gap-3">
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="text-primary">
+                            @User.Identity.Name
+                        </span>
+
+                        <form asp-controller="Account"
+                              asp-action="Logout"
+                              method="post">
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                خروج
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="btn btn-outline-primary btn-sm">
+                            ورود
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="container main-content" role="main">
             @RenderBody()
         </main>
+
+        <!-- Footer -->
+        <footer class="border-top text-muted py-3">
+            <div class="container text-center">
+                &copy; 2026 - سیستم مدیریت تعمیرات
+            </div>
+        </footer>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - سیستم مدیریت تعمیرات
-        </div>
-    </footer>
-
+    <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const sidebar = document.getElementById("adminSidebar");
+            const content = document.getElementById("adminContent");
+            const toggleButton = document.getElementById("sidebarToggle");
+            const mobileButton = document.getElementById("mobileMenuButton");
+
+            if (!sidebar || !content) return;
+
+            if (toggleButton) {
+                toggleButton.addEventListener("click", function () {
+                    sidebar.classList.toggle("collapsed");
+                    content.classList.toggle("sidebar-collapsed");
+
+                    toggleButton.textContent =
+                        sidebar.classList.contains("collapsed") ? "›" : "‹";
+                });
+            }
+
+            if (mobileButton) {
+                mobileButton.addEventListener("click", function () {
+                    sidebar.classList.toggle("mobile-open");
+                });
+            }
+
+            document.addEventListener("click", function (event) {
+                if (window.innerWidth <= 768 &&
+                    sidebar.classList.contains("mobile-open") &&
+                    !sidebar.contains(event.target) &&
+                    !mobileButton.contains(event.target)) {
+
+                    sidebar.classList.remove("mobile-open");
+                }
+            });
+
+        });
+    </script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

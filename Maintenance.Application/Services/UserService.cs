@@ -1,7 +1,7 @@
 ﻿
 using Maintenance.Application.Interfaces.Identity;
 using Maintenance.Application.Interfaces.Repositories;
-using Maintenance.Application.Interfaces.Servicses;
+using Maintenance.Application.Interfaces.Services;
 using Maintenance.Application.Models.DTOs.User;
 
 
@@ -26,8 +26,14 @@ public class UserService : IUserService
         return await _identityManager.CreateUserAsync(dto);
     }
 
-    public async Task<List<UserListItemDto>> GetAllUsersAsync()
+
+    public async Task<List<UserListItemDto>> GetAllUsersAsync(
+        int pageNumber,
+        int pageSize)
     {
-        return await _userRepository.GetAllUsersAsync();
+        return await _userRepository.GetAllUsersAsync(
+            pageNumber,
+            pageSize);
     }
+
 }
