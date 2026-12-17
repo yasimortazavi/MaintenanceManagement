@@ -1,0 +1,96 @@
+﻿
+@model Maintenance.Web.Models.ViewModels.CreateUserViewModel
+
+@{
+    ViewData["Title"] = "ایجاد کاربر جدید";
+}
+
+<div class="container mt-4" dir="rtl">
+    <div class="card shadow-sm mx-auto" style="max-width: 650px;">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">ایجاد کاربر جدید</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <form asp-controller="Users"
+                  asp-action="Create"
+                  method="post">
+
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label">
+                        نام کاربری
+                    </label>
+                    <input asp-for="UserName" class="form-control" />
+                    <span asp-validation-for="UserName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">
+                        ایمیل
+                    </label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">
+                        رمز عبور
+                    </label>
+                    <input asp-for="Password" class="form-control" />
+                    <span asp-validation-for="Password"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">
+                        تکرار رمز عبور
+                    </label>
+                    <input asp-for="ConfirmPassword" class="form-control" />
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Role" class="form-label">
+                        نقش کاربر
+                    </label>
+                    <select asp-for="Role"
+                            asp-items="ViewBag.Roles"
+                            class="form-select">
+                        <option value="">انتخاب نقش</option>
+                    </select>
+                    <span asp-validation-for="Role"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    ایجاد کاربر
+                </button>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    بازگشت
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

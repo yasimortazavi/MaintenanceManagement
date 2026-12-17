@@ -5,45 +5,86 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Maintenance.Web</title>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Maintenance.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-                    Maintenance.Web
+
+                <a class="navbar-brand fw-bold"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    سیستم مدیریت تعمیرات
                 </a>
 
                 <button class="navbar-toggler" type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
                         aria-expanded="false"
                         aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <!-- Main Menu -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                صفحه اصلی
+                            </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                حریم خصوصی
+                            </a>
                         </li>
+
+                        @if (User.Identity?.IsAuthenticated == true &&
+                        User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle"
+                                   href="#"
+                                   role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+                                    مدیریت سیستم
+                                </a>
+
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Users"
+                                           asp-action="Create">
+                                            <i class="bi bi-person-plus"></i>
+                                            ایجاد کاربر جدید
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
                     </ul>
 
-                    <ul class="navbar-nav">
+                    <!-- Account Menu -->
+                    <ul class="navbar-nav align-items-lg-center">
+
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item d-flex align-items-center me-2">
-                                <span class="nav-link text-dark">
+                            <li class="nav-item">
+                                <span class="nav-link text-primary">
                                     @User.Identity.Name
                                 </span>
                             </li>
@@ -53,7 +94,7 @@
                                       asp-action="Logout"
                                       method="post">
                                     <button type="submit"
-                                            class="btn btn-outline-danger">
+                                            class="btn btn-outline-danger btn-sm">
                                         خروج از حساب
                                     </button>
                                 </form>
@@ -62,13 +103,14 @@
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
+                                <a class="nav-link"
                                    asp-controller="Account"
                                    asp-action="Login">
                                     ورود
                                 </a>
                             </li>
                         }
+
                     </ul>
                 </div>
             </div>
@@ -83,8 +125,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - Maintenance.Web -
-            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - سیستم مدیریت تعمیرات
         </div>
     </footer>
 
